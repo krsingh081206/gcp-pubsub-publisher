@@ -34,7 +34,7 @@ if (!GCP_PROJECT_ID || !PUBSUB_TOPIC_ID) {
 const pubsub = new PubSub({ projectId: GCP_PROJECT_ID });
 const topic = pubsub.topic(PUBSUB_TOPIC_ID, {
   batching: {
-    maxMessages: 100,
+    maxMessages: 10,
     maxMilliseconds: 1000,
   },
 });
