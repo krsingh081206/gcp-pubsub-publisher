@@ -234,8 +234,14 @@ process.on('SIGTERM', shutdown);
 
 // --- Global Error Handling ---
 // Catches unhandled promise rejections and uncaught exceptions to prevent crashes.
-process.on('unhandledRejection', (reason, promise) => {
-  logger.error('Unhandled Rejection at:', { promise, reason });
+process.on('unhandledRejection', (reason) => {
+  // Error objects serialize to {} in JSON, so log the fields explicitly.
+  logger.error('Unhandled Rejection:', {
+    errorMessage: reason && reason.message ? reason.message : String(reason),
+    errorName: reason && reason.name,
+    errorCode: reason && reason.code,
+    stack: reason && reason.stack,
+  });
 });
 
 process.on('uncaughtException', async (error) => {
