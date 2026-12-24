@@ -35,7 +35,7 @@ async function shutdownTelemetry() {
 
 const otelSdk = initTelemetry();
 
-const { trace, context, SpanKind, SpanStatusCode, isSpanContextValid } = require('@opentelemetry/api');
+const { trace, context, ROOT_CONTEXT, SpanKind, SpanStatusCode, isSpanContextValid } = require('@opentelemetry/api');
 const { PubSub } = require('@google-cloud/pubsub');
 const { Faker, en } = require('@faker-js/faker');
 const winston = require('winston');
@@ -133,9 +133,9 @@ const tracer = trace.getTracer('order-publisher', APP_VERSION);
 async function publishOrder() {
   // Each tick is its own trace: the root span is started from ROOT_CONTEXT.
   // No-op spans are returned when tracing is disabled, so this never needs a guard.
-  const span = tracer.startSpan('order.publish', { kind: SpanKind.INTERNAL }, context.ROOT_CONTEXT);
-  const ctx = trace.setSpan(context.ROOT_CONTEXT, span);
+  const span = tracer.startSpan('order.publish', { kind: SpanKind.INTERNAL }, ROOT_CONTEXT);
   try {
+    const ctx = trace.setSpan(ROOT_CONTEXT, span);
     await context.with(ctx, async () => {
       try {
         const genSpan = tracer.startSpan('order.generate', { kind: SpanKind.INTERNAL }, ctx);
