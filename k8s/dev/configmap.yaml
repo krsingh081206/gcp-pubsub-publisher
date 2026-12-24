@@ -10,3 +10,7 @@ data:
   PUBLISH_INTERVAL_MS: "10000"
   # Your Google Cloud Project ID
   GCP_PROJECT_ID: "gcp-poc-app-dev"
+  # OpenTelemetry tracing
+  OTEL_SERVICE_NAME: "order-publisher"
+  OTEL_EXPORTER_OTLP_ENDPOINT: "http://localhost:4317"
+  OTEL_TRACES_SAMPLER: "parentbased_always_on"
