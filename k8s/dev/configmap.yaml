@@ -7,7 +7,7 @@ data:
   # The ID of your Pub/Sub topic
   PUBSUB_TOPIC_ID: "order-events" # CHANGE_ME: Update with your topic ID
   # The interval in milliseconds to publish a new message
-  PUBLISH_INTERVAL_MS: "10000"
+  PUBLISH_INTERVAL_MS: "120000"
   # Your Google Cloud Project ID
   GCP_PROJECT_ID: "gcp-poc-app-dev"
   # OpenTelemetry tracing
